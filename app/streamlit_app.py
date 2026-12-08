@@ -60,24 +60,25 @@ span[data-testid="stMainMenu"] {
    ================================================ */
 
 .app-title {
-    color: #0B1F3A;
     font-size: 2.3rem;
-    font-weight: 750;
-    line-height: 1.2;
-    margin-bottom: 0.3rem;
+    font-weight: 700;
+    color: #0B1F3A;
+    line-height: 1.3;
+    margin-bottom: 0.2rem;
 }
 
 .app-tagline {
-    color: #2563EB;
-    font-size: 1.2rem;
-    font-weight: 650;
-    margin-bottom: 0.5rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    font-style: italic;
+    color: #0B1F3A;
+    margin-bottom: 0.35rem;
 }
 
 .app-subtitle {
-    color: #475467;
+    color: #667085;
     font-size: 0.95rem;
-    line-height: 1.6;
+    line-height: 1.5;
     margin-bottom: 2rem;
 }
 
@@ -225,19 +226,19 @@ div[data-testid="stMetric"] {
 
     .block-container {
         max-width: 100% !important;
-        padding: 1rem 0.9rem 2rem !important;
+        padding: 2.5rem 0.9rem 2rem !important;
     }
 
 
     /* Header */
 
     .app-title {
-        font-size: 1.8rem;
-        line-height: 1.2;
+        font-size: 2rem;
+        line-height: 1.3;
     }
 
     .app-tagline {
-        font-size: 1.05rem;
+        font-size: 1.15rem;
     }
 
     .app-subtitle {
@@ -359,9 +360,7 @@ with st.sidebar:
                 f"{uploaded_file.name} loaded"
             )
 
-            # ------------------------------------------
             # Dataset information
-            # ------------------------------------------
 
             schema_lines = schema.splitlines()
 
@@ -375,9 +374,7 @@ with st.sidebar:
                 f"{column_count} columns • Dataset ready"
             )
 
-            # ------------------------------------------
             # Dataset columns
-            # ------------------------------------------
 
             with st.expander("View columns"):
 
@@ -406,9 +403,7 @@ with st.sidebar:
 
     st.divider()
 
-    # ----------------------------------------------
     # Example questions
-    # ----------------------------------------------
 
     st.markdown("### Try asking")
 
@@ -464,9 +459,7 @@ analyze_clicked = st.button(
 
 if analyze_clicked:
 
-    # ----------------------------------------------
     # Empty question
-    # ----------------------------------------------
 
     if not question.strip():
 
@@ -477,9 +470,7 @@ if analyze_clicked:
         st.stop()
 
 
-    # ----------------------------------------------
     # Run LangGraph
-    # ----------------------------------------------
 
     with st.spinner(
         "Analyzing your data..."
