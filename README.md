@@ -3,6 +3,7 @@
 An AI-powered data analysis agent that allows users to upload a CSV dataset and ask business questions using natural language.
 
 The application uses an LLM to dynamically generate SQL queries, validates them for safety, executes them against SQLite, automatically handles SQL errors, generates visualizations, and provides a concise explanation of the results.
+🔗 Live Demo: https://ai-data-analyst-agent-mslbmytcp2awoz5yz8zawu.streamlit.app/
 
 ---
 
