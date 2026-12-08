@@ -1,3 +1,4 @@
+
 import sys
 from pathlib import Path
 
@@ -21,7 +22,7 @@ st.set_page_config(
     page_title="AI Data Analyst",
     page_icon="📊",
     layout="wide",
-    initial_sidebar_state="expanded"
+    initial_sidebar_state="auto"
 )
 
 
@@ -33,19 +34,24 @@ st.markdown(
     """
 <style>
 
-/* Hide Streamlit settings menu */
-span[data-testid="stMainMenu"] {
-    visibility: hidden;
-}
+/* ================================================
+   GLOBAL THEME
+   ================================================ */
 
 .stApp {
-    background-color: #f7f9fc;
+    background: #F7F9FC;
+    color: #1D2939;
 }
 
 .block-container {
+    width: 100%;
     max-width: 1250px;
-    padding-top: 2rem;
-    padding-bottom: 3rem;
+    padding: 2rem 2rem 3rem;
+}
+
+/* Hide Streamlit settings menu */
+span[data-testid="stMainMenu"] {
+    visibility: hidden;
 }
 
 
@@ -54,23 +60,24 @@ span[data-testid="stMainMenu"] {
    ================================================ */
 
 .app-title {
-    font-size: 2.3rem;
-    font-weight: 700;
     color: #0B1F3A;
-    margin-bottom: 0.2rem;
+    font-size: 2.3rem;
+    font-weight: 750;
+    line-height: 1.2;
+    margin-bottom: 0.3rem;
 }
 
 .app-tagline {
-    font-size: 1.25rem;
-    font-weight: 600;
-    font-style: italic;
-    color: #0B1F3A;
-    margin-bottom: 0.35rem;
+    color: #2563EB;
+    font-size: 1.2rem;
+    font-weight: 650;
+    margin-bottom: 0.5rem;
 }
 
 .app-subtitle {
-    color: #667085;
+    color: #475467;
     font-size: 0.95rem;
+    line-height: 1.6;
     margin-bottom: 2rem;
 }
 
@@ -80,11 +87,10 @@ span[data-testid="stMainMenu"] {
    ================================================ */
 
 .section-title {
+    color: #1D2939;
     font-size: 1.15rem;
-    font-weight: 650;
-    color: #1d2939;
-    margin-top: 1.5rem;
-    margin-bottom: 0.8rem;
+    font-weight: 700;
+    margin: 1.5rem 0 0.8rem;
 }
 
 
@@ -93,13 +99,12 @@ span[data-testid="stMainMenu"] {
    ================================================ */
 
 .answer-label {
+    color: #475467;
     font-size: 0.8rem;
-    font-weight: 600;
-    color: #667085;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    margin: 1.5rem 0 0.5rem;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
-    margin-top: 1.5rem;
-    margin-bottom: 0.5rem;
 }
 
 
@@ -108,31 +113,41 @@ span[data-testid="stMainMenu"] {
    ================================================ */
 
 section[data-testid="stSidebar"] {
-    background-color: white;
-    border-right: 1px solid #e5e7eb;
+    background: #FFFFFF;
+    border-right: 1px solid #E4E7EC;
+}
+
+section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
+section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h1,
+section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h2,
+section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h3,
+section[data-testid="stSidebar"] label,
+section[data-testid="stSidebar"] small {
+    color: #1D2939;
 }
 
 
 /* ================================================
-   BUTTON
+   BUTTONS
    ================================================ */
 
 .stButton > button {
-    background-color: #0B1F3A;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    min-height: 42px;
-    font-weight: 600;
+    background: #0B1F3A;
+    border: 1px solid #0B1F3A;
+    border-radius: 9px;
+    color: #FFFFFF !important;
+    font-weight: 650;
+    min-height: 44px;
 }
 
 .stButton > button:hover {
-    background-color: #162F52;
-    color: white;
+    background: #2563EB;
+    border-color: #2563EB;
+    color: #FFFFFF !important;
 }
 
 .stButton > button:focus {
-    color: white;
+    color: #FFFFFF !important;
 }
 
 
@@ -141,19 +156,28 @@ section[data-testid="stSidebar"] {
    ================================================ */
 
 div[data-testid="stTextArea"] textarea {
+    background: #FFFFFF;
+    border: 1px solid #D0D5DD;
     border-radius: 10px;
+    color: #1D2939;
+    font-size: 16px;
+}
+
+div[data-testid="stTextArea"] textarea:focus {
+    border-color: #2563EB;
+    box-shadow: 0 0 0 1px #2563EB;
 }
 
 
 /* ================================================
-   METRIC
+   METRICS
    ================================================ */
 
 div[data-testid="stMetric"] {
-    background: white;
-    border: 1px solid #e5e7eb;
-    padding: 1rem;
+    background: #FFFFFF;
+    border: 1px solid #E4E7EC;
     border-radius: 12px;
+    padding: 1rem;
 }
 
 
@@ -162,7 +186,108 @@ div[data-testid="stMetric"] {
    ================================================ */
 
 [data-testid="stDataFrame"] {
+    max-width: 100%;
+    border: 1px solid #E4E7EC;
     border-radius: 10px;
+}
+
+
+/* ================================================
+   CHARTS
+   ================================================ */
+
+.stPlotlyChart {
+    width: 100%;
+}
+
+
+/* ================================================
+   TABLET RESPONSIVENESS
+   ================================================ */
+
+@media screen and (max-width: 1024px) {
+
+    .block-container {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+    }
+
+}
+
+
+/* ================================================
+   MOBILE RESPONSIVENESS
+   ================================================ */
+
+@media screen and (max-width: 768px) {
+
+    /* Main container */
+
+    .block-container {
+        max-width: 100% !important;
+        padding: 1rem 0.9rem 2rem !important;
+    }
+
+
+    /* Header */
+
+    .app-title {
+        font-size: 1.8rem;
+        line-height: 1.2;
+    }
+
+    .app-tagline {
+        font-size: 1.05rem;
+    }
+
+    .app-subtitle {
+        font-size: 0.9rem;
+        line-height: 1.5;
+        margin-bottom: 1.25rem;
+    }
+
+
+    /* Section headings */
+
+    .section-title {
+        font-size: 1.05rem;
+        margin-top: 1.1rem;
+    }
+
+    .answer-label {
+        margin-top: 1rem;
+    }
+
+
+    /* Text area */
+
+    div[data-testid="stTextArea"] textarea {
+        font-size: 16px;
+    }
+
+
+    /* Buttons */
+
+    .stButton > button {
+        width: 100%;
+        min-height: 46px;
+    }
+
+
+    /* Metrics */
+
+    div[data-testid="stMetric"] {
+        padding: 0.8rem;
+    }
+
+
+    /* Tables */
+
+    [data-testid="stDataFrame"] {
+        width: 100%;
+        overflow-x: auto;
+    }
+
 }
 
 </style>
